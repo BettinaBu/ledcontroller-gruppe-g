@@ -60,4 +60,21 @@ public class LedControllerTest {
         verify(apiService).getLights();
         verifyNoMoreInteractions(apiService);
     }
+
+    @Test
+    public void testTurnOffAllLedsTurnsOffEveryGroupLed() throws Exception {
+        // Setup: mocked ApiService – no request is sent to the real server
+        ApiService apiService = mock(ApiService.class);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        // Execute
+        ledController.turnOffAllLeds();
+
+        // Verify: every group LED (25–32) was turned off exactly once
+        for (int id = 25; id <= 32; id++) {
+            verify(apiService).setLight(id, "#000", false);
+        }
+        // Verify: no other LED was touched and no other API call was made
+        verifyNoMoreInteractions(apiService);
+    }
 }
