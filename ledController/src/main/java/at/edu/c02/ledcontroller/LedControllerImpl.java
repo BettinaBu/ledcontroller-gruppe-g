@@ -63,4 +63,19 @@ public class LedControllerImpl implements LedController {
             apiService.setLight(id, OFF_COLOR, false);
         }
     }
+
+    @Override
+    public JSONObject getLightStatus(int id) throws IOException
+    {
+        // getLight(id) is not usable yet (server returns 404), so we look the LED up in getLights()
+        JSONArray lights = apiService.getLights().getJSONArray("lights");
+
+        for (int i = 0; i < lights.length(); i++) {
+            JSONObject light = lights.getJSONObject(i);
+            if (light.getInt("id") == id) {
+                return light;
+            }
+        }
+        throw new IOException("LED " + id + " not found");
+    }
 }

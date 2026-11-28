@@ -1,5 +1,7 @@
 package at.edu.c02.ledcontroller;
 
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -17,6 +19,8 @@ public class Main {
         {
             System.out.println("=== LED Controller ===");
             System.out.println("Enter 'demo' to send a demo request");
+            System.out.println("Enter 'groupstatus' to show the status of all group LEDs");
+            System.out.println("Enter 'status' to show the status of a single LED");
             System.out.println("Enter 'off' to turn off all group LEDs");
             System.out.println("Enter 'exit' to exit the program");
             input = reader.readLine();
@@ -24,11 +28,38 @@ public class Main {
             {
                 ledController.demo();
             }
+            else if(input.equalsIgnoreCase("groupstatus"))
+            {
+                for (JSONObject light : ledController.getGroupLeds()) {
+                    System.out.println(formatStatus(light));
+                }
+            }
+            else if(input.equalsIgnoreCase("status"))
+            {
+                System.out.println("Please specify LED ID:");
+                String idInput = reader.readLine();
+                try {
+                    int id = Integer.parseInt(idInput.trim());
+                    System.out.println(formatStatus(ledController.getLightStatus(id)));
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid LED ID: '" + idInput + "' is not a number.");
+                } catch (IOException e) {
+                    System.out.println("Could not load LED status: " + e.getMessage());
+                }
+            }
             else if(input.equalsIgnoreCase("off"))
             {
                 ledController.turnOffAllLeds();
                 System.out.println("All group LEDs turned off.");
             }
         }
+    }
+
+    /**
+     * Formats the status of a single LED, e.g. "LED 25 is currently off. Color: #000"
+     */
+    private static String formatStatus(JSONObject light) {
+        String state = light.getBoolean("on") ? "on" : "off";
+        return "LED " + light.getInt("id") + " is currently " + state + ". Color: " + light.getString("color");
     }
 }

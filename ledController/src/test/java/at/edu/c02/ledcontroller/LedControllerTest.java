@@ -4,7 +4,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
 
+import java.io.IOException;
+
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.mockito.Mockito.*;
 
 public class LedControllerTest {
@@ -76,5 +79,37 @@ public class LedControllerTest {
         }
         // Verify: no other LED was touched and no other API call was made
         verifyNoMoreInteractions(apiService);
+    }
+
+    // ---------- Status einer einzelnen LED ----------
+
+    @Test
+    public void testGetLightStatusReturnsMatchingLed() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        JSONObject response = new JSONObject().put("lights", new JSONArray()
+                .put(light(1, "A"))
+                .put(light(30, "G"))
+                .put(light(31, "G")));
+        when(apiService.getLights()).thenReturn(response);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        JSONObject status = ledController.getLightStatus(30);
+
+        assertEquals(30, status.getInt("id"));
+        assertFalse(status.getBoolean("on"));
+        verify(apiService).getLights();
+        verifyNoMoreInteractions(apiService);
+    }
+
+    @Test(expected = IOException.class)
+    public void testGetLightStatusWithUnknownIdThrows() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        JSONObject response = new JSONObject().put("lights", new JSONArray()
+                .put(light(1, "A"))
+                .put(light(30, "G")));
+        when(apiService.getLights()).thenReturn(response);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.getLightStatus(999);
     }
 }
