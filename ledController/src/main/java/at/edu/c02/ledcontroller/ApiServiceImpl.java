@@ -5,8 +5,10 @@ import org.json.JSONObject;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 /**
  * This class should handle all HTTP communication with the server.
@@ -23,25 +25,50 @@ public class ApiServiceImpl implements ApiService {
      */
 
     private static final String BASE_URL = "https://campus02-led-server.vercel.app/api/rest/";
+    private static final String GROUP_KEY = "FzKQNaUaWsRGwXkqH7ek18FGw4Fw5mGwfAuwE1y7l-s";
+
 
 
     @Override //vervollständigt Base-URL mit "getLights" → alle LEDs
     public JSONObject getLights() throws IOException {
-        return sendGetRequest("getLights");
+        return sendRequest("GET", "getLights", null);
     }
+
 
     @Override //vervollständigt Base-URL mit "getLight" → eine LED
     public JSONObject getLight(int id) throws IOException {
-        return sendGetRequest("getLight");
+        return sendRequest("GET", "getLight?id=" + id, null);
     }
+
+    @Override //setzt Farbe und Zustand (an/aus) einer LED
+    public JSONObject setLight(int id, String color, boolean state) throws IOException {
+        JSONObject body = new JSONObject()
+                .put("id", id)
+                .put("color", color)
+                .put("state", state);
+        return sendRequest("PUT", "setLight", body);
+    }
+
+
+
     //Hilfsmethode ausgelagert
-    private JSONObject sendGetRequest(String endpoint) throws IOException {
+    //private JSONObject sendGetRequest(String endpoint) throws IOException {
+    private JSONObject sendRequest(String method, String endpoint, JSONObject body) throws IOException {
         URL url = new URL(BASE_URL + endpoint);
         //Connect to server
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         // and send a GET request
-        connection.setRequestMethod("GET");
-        connection.setRequestProperty("X-LED-Group-Key", "Todo");
+        connection.setRequestMethod(method);
+        connection.setRequestProperty("X-LED-Group-Key", GROUP_KEY);
+
+        // Request Body (JSON) mitschicken, falls vorhanden
+        if (body != null) {
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setDoOutput(true);
+            try (OutputStream os = connection.getOutputStream()) {
+                os.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
+        }
         // Read the response code
         int responseCode = connection.getResponseCode();
         if (responseCode != HttpURLConnection.HTTP_OK) {
