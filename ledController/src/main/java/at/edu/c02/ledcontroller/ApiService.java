@@ -10,4 +10,7 @@ public interface ApiService {
 
     //einzelnes Licht
     JSONObject getLight(int id) throws IOException;
+
+    //Farbe und Zustand (an/aus) einer LED setzen
+    JSONObject setLight(int id, String color, boolean state) throws IOException;
 }
