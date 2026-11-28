@@ -12,6 +12,10 @@ import java.util.List;
  */
 public class LedControllerImpl implements LedController {
     private static final String GROUP_NAME = "G";
+    // IDs of our group LEDs (group G on the server)
+    static final int[] GROUP_LED_IDS = {25, 26, 27, 28, 29, 30, 31, 32};
+    // Color that is sent when turning a LED off
+    static final String OFF_COLOR = "#000";
 
     private final ApiService apiService;
 
@@ -50,5 +54,13 @@ public class LedControllerImpl implements LedController {
         }
 
         return groupLeds.toArray(new JSONObject[0]);
+    }
+
+    @Override
+    public void turnOffAllLeds() throws IOException
+    {
+        for (int id : GROUP_LED_IDS) {
+            apiService.setLight(id, OFF_COLOR, false);
+        }
     }
 }

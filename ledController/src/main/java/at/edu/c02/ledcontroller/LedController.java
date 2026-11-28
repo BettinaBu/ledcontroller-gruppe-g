@@ -14,4 +14,11 @@ public interface LedController {
      * @throws IOException If the lights could not be loaded
      */
     JSONObject[] getGroupLeds() throws IOException;
+
+    /**
+     * Turns off all LEDs that belong to our group.
+     *
+     * @throws IOException If a light could not be turned off
+     */
+    void turnOffAllLeds() throws IOException;
 }
