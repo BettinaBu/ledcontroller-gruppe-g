@@ -16,6 +16,8 @@ public class LedControllerImpl implements LedController {
     static final int[] GROUP_LED_IDS = {25, 26, 27, 28, 29, 30, 31, 32};
     // Color that is sent when turning a LED off
     static final String OFF_COLOR = "#000";
+    // Wartezeit pro LED beim Lauflicht in Millisekunden (im Test auf 0 gesetzt)
+    long spinningDelayMs = 1000;
 
     private final ApiService apiService;
 
@@ -77,5 +79,24 @@ public class LedControllerImpl implements LedController {
             }
         }
         throw new IOException("LED " + id + " not found");
+    }
+
+    @Override
+    public void spinningLed(String color, int turns) throws IOException, InterruptedException
+    {
+        // 1. Zuerst alle Gruppen-LEDs ausschalten
+        turnOffAllLeds();
+
+        // 2. Lauflicht: jede LED der Reihe nach einschalten, 1s warten, wieder ausschalten
+        for (int turn = 0; turn < turns; turn++) {
+            for (int id : GROUP_LED_IDS) {
+                apiService.setLight(id, color, true);
+                Thread.sleep(spinningDelayMs);
+                apiService.setLight(id, OFF_COLOR, false);
+            }
+        }
+
+        // 3. Am Ende alle LEDs ausschalten
+        turnOffAllLeds();
     }
 }
