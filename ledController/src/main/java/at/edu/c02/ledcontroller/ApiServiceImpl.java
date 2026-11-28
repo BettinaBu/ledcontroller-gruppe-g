@@ -25,9 +25,16 @@ public class ApiServiceImpl implements ApiService {
      */
 
     private static final String BASE_URL = "https://campus02-led-server.vercel.app/api/rest/";
-    private static final String GROUP_KEY = "FzKQNaUaWsRGwXkqH7ek18FGw4Fw5mGwfAuwE1y7l-s";
+    private static final String GROUP_KEY = loadGroupKey();
 
-
+    private static String loadGroupKey() {
+        try {
+            return java.nio.file.Files.readString(java.nio.file.Path.of("GroupKey")).trim();
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "Datei 'GroupKey' nicht gefunden. Lege sie im Ordner ledController an.", e);
+        }
+    }
 
     @Override //vervollständigt Base-URL mit "getLights" → alle LEDs
     public JSONObject getLights() throws IOException {
