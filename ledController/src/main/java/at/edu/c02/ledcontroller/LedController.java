@@ -42,4 +42,5 @@ public interface LedController {
      * @throws InterruptedException If the waiting between two LEDs is interrupted
      */
     void spinningLed(String color, int turns) throws IOException, InterruptedException;
+    void setLed(int id, String color) throws IOException;
 }

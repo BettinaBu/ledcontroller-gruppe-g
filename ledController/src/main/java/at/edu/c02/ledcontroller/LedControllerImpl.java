@@ -99,4 +99,10 @@ public class LedControllerImpl implements LedController {
         // 3. Am Ende alle LEDs ausschalten
         turnOffAllLeds();
     }
+    @Override
+    public void setLed(int id, String color) throws IOException
+    {
+        // LED wird beim Setzen der Farbe automatisch eingeschaltet
+        apiService.setLight(id, color, true);
+    }
 }
