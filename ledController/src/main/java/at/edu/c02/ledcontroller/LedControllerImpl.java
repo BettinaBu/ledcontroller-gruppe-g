@@ -4,11 +4,19 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class handles the actual logic
  */
 public class LedControllerImpl implements LedController {
+    private static final String GROUP_NAME = "G";
+    // IDs of our group LEDs (group G on the server)
+    static final int[] GROUP_LED_IDS = {25, 26, 27, 28, 29, 30, 31, 32};
+    // Color that is sent when turning a LED off
+    static final String OFF_COLOR = "#000";
+
     private final ApiService apiService;
 
     public LedControllerImpl(ApiService apiService)
@@ -28,5 +36,46 @@ public class LedControllerImpl implements LedController {
         // read int and string properties of the light
         System.out.println("First light id is: " + firstLight.getInt("id"));
         System.out.println("First light color is: " + firstLight.getString("color"));
+    }
+
+    @Override
+    public JSONObject[] getGroupLeds() throws IOException
+    {
+        JSONArray lights = apiService.getLights().getJSONArray("lights");
+        List<JSONObject> groupLeds = new ArrayList<>();
+
+        for (int i = 0; i < lights.length(); i++) {
+            JSONObject light = lights.getJSONObject(i);
+            // each light has the form { "id": 1, "color": "#fff", "on": false, "groupByGroup": { "name": "A" } }
+            String group = light.getJSONObject("groupByGroup").getString("name");
+            if (GROUP_NAME.equals(group)) {
+                groupLeds.add(light);
+            }
+        }
+
+        return groupLeds.toArray(new JSONObject[0]);
+    }
+
+    @Override
+    public void turnOffAllLeds() throws IOException
+    {
+        for (int id : GROUP_LED_IDS) {
+            apiService.setLight(id, OFF_COLOR, false);
+        }
+    }
+
+    @Override
+    public JSONObject getLightStatus(int id) throws IOException
+    {
+        // getLight(id) is not usable yet (server returns 404), so we look the LED up in getLights()
+        JSONArray lights = apiService.getLights().getJSONArray("lights");
+
+        for (int i = 0; i < lights.length(); i++) {
+            JSONObject light = lights.getJSONObject(i);
+            if (light.getInt("id") == id) {
+                return light;
+            }
+        }
+        throw new IOException("LED " + id + " not found");
     }
 }
