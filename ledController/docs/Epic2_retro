@@ -1,0 +1,40 @@
+* **Teilnehmer:** [Namen des Teams]
+
+---
+
+## 1. Check-in / Stimmung
+| Teammitglied | Stimmung (1–5) | Kurzer Kommentar |
+| :--- | :---: | :--- |
+| [Bettina] | [1/5] |  |
+| [Abby] | [1/5] |  |
+| [Dominik] | [1/5] |
+| [Szilard] | [1/5] |
+
+---
+
+## 2. Review der letzten Action Items
+* [2.1] [nicht umgesetzt] – Tests schlagen fehl
+* [2.2] [Funktion erfüllt] – Funktion implementiert,
+* [2.3] [offen] – zeitkritisch, daher nicht erfüllt
+* [2.4] [offen] – zeitkritisch, daher nicht erfüllt
+
+---
+
+## 3. Rückblick (Keep / Drop / Try)
+
+### Keep (Was lief gut und behalten wir bei?)
+* nichts
+
+### Drop (Was hat uns ausgebremst und lassen wir weg?)
+* JDK von Dominik und bettina hat sich geweigert zu funktionieren
+*JDK-Konflikt
+*Keine ausreichende Zeit für Planung und Abstimmung
+*secret key gepusht
+
+### Try (Was wollen wir im nächsten Sprint ausprobieren?)
+* Aufgabenpakete von EPIC2 aufarbeiten
+
+---
+
+## 4. Action Items für Sprint [Nächste Nummer]
+*Vor neuen Aufgaben alte Abhängigkeiten aufarbeiten

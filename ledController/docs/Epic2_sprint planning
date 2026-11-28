@@ -1,0 +1,71 @@
+# Sprint Planning – Epic 2 / Sprint [Nummer]
+
+* **Datum:** 28.11.2026
+* **Sprint-Zeitraum:** 0935 - 1015
+* **Epic:** Epic 2 – NextSteps
+* **Teilnehmer:** Bettina, Abby, Dominik, Szilard
+
+---
+
+## 1. Sprint Goal
+> Code-review von sprint 1, mergen
+
+
+2.1 setzen der leds - 8 - a,b
+2.2 leds ausschalten - 5 - d,s
+2.3 lauflicht - 8 - d,s
+2.4 demo - 3 - a,b
+
+---
+
+## 2. Team-Kapazität & Verfügbarkeit
+
+| Bettina
+| Abby
+
+| Dominik
+| Szilard
+
+---
+
+## 3. Gesamtzusammenhang & Architektur-Überblick (Try aus Retro 1)
+*
+2.1 ist die Grundvoraussetzung für 2.2 sowie 2.3 und 2.4
+Try aus Sprint 1 - Zusammenhänge vor dem Sprint darlegen
+*
+---
+
+## 4. Sprint Backlog (Epic 2)
+
+### Story [2.1]: LED setzen
+* **Zuständig:** [Team 1 – Abby, Bettina]
+* **Zusammenhang:** [Grundvoraussetzung für alles andere]
+* **Akzeptanzkriterien:**
+  * Farbe und Zustand werden übernommen
+
+
+### Story [2.2]: LED ausschalten
+* **Zuständig:** [Dominik, Szilard]
+* **Zusammenhang:** [Baut auf 2.1 auf, Vorausetzung für spinningLED]
+* **Akzeptanzkriterien:**
+  * LED ausschalten wird übernommen
+
+  ### Story [2.3]: Lauflicht
+  * **Zuständig:** [Dominik, Szilard]
+  * **Zusammenhang:** [Baut auf 2.2 und 2.1 auf, Vorausetzung für demo]
+  * **Akzeptanzkriterien:**
+    * LEDs werden kreisförmig angesteuert und ein/ausgeschalten
+
+    ### Story [2.4]: demo
+      * **Zuständig:** [Dominik, Szilard]
+      * **Zusammenhang:** [Baut auf 2.2, 2.1 und 2.3 auf, zeigt funktion]
+      * **Akzeptanzkriterien:**
+        * Maske für demo
+
+
+---
+
+## 5. Risiken, Abhängigkeiten & Offene Fragen
+* **Abhängigkeiten zwischen den Teams:** [Schnittstellen / Reihenfolge]
+* **Risiken:** [Risiko + Maßnahme]
+* **Offene Fragen:** [Frage + Verantwortlicher]

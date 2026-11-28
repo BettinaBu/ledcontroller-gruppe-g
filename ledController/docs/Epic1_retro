@@ -1,0 +1,40 @@
+# Sprint Retrospektive – Sprint [Nummer]
+
+* **Datum:** [TT.MM.JJJJ]
+* **Sprint-Zeitraum:** [TT.MM.] – [TT.MM.JJJJ]
+* **Teilnehmer:** [Namen des Teams]
+
+---
+
+## 1. Check-in / Stimmung
+| Teammitglied | Stimmung (1–5) | Kurzer Kommentar |
+| :--- | :---: | :--- |
+| [Bettina] | [4/5] | können arbeiten, Code verstanden |
+| [Abby] | [3/5] | können arbeiten, Code verstanden mit Bettina |
+| [Dominik] | [4/5] | [Code mit KI verstanden, sonst zu abstrakt auf einmal] |
+| [Szilard] | [3/5] | [Code mit KI  schwer verstanden, sonst zu abstrakt auf einmal] |
+
+---
+
+## 2. Review der letzten Action Items
+* [1.1] [Funktion erfüllt] – Funktion läuft, tests fehlen. kein TDD. PR von Do/Szi wird reviewed
+* [1.2] [Funktion erfüllt] – Funktion implementiert, kein TDD aufgrund fehlenden Verständnisses
+* [1.3] [offen] – zeitkritisch, daher nicht erfüllt
+
+---
+
+## 3. Rückblick (Keep / Drop / Try)
+
+### Keep (Was lief gut und behalten wir bei?)
+* Kommunikation in den Teams, vor allem Team 1 (A,B)
+
+### Drop (Was hat uns ausgebremst und lassen wir weg?)
+* teams wissen untereinader nicht, was sie tun. Fehlender Zusammenhang beschrieben zwischen Stories.
+
+### Try (Was wollen wir im nächsten Sprint ausprobieren?)
+* Mehr Struktur, Zusammenhänge zwischen den Stories im Sprint Planning beschreiben
+
+---
+
+## 4. Action Items für Sprint [Nächste Nummer]
+*Zusammenhänge zwischen den Stories berücksichtigen bei verteilung der aufgaben
