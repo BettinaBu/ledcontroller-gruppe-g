@@ -42,4 +42,15 @@ public interface LedController {
      * @throws InterruptedException If the waiting between two LEDs is interrupted
      */
     void spinningLed(String color, int turns) throws IOException, InterruptedException;
+
+    /**
+     * Spinning wheel effect: reads the current state (color + on/off) of all group LEDs
+     * and then rotates it every second by one place clockwise.
+     * Example with 3 LEDs: red-green-yellow -> yellow-red-green -> green-yellow-red
+     *
+     * @param steps Number of steps (1 step = rotate by one place)
+     * @throws IOException If the LEDs could not be read or set
+     * @throws InterruptedException If the waiting between two steps is interrupted
+     */
+    void spinningWheel(int steps) throws IOException, InterruptedException;
 }
