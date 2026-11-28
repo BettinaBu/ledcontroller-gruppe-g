@@ -99,4 +99,57 @@ public class LedControllerImpl implements LedController {
         // 3. Am Ende alle LEDs ausschalten
         turnOffAllLeds();
     }
+
+
+
+    @Override
+    public void spinningWheel(int steps) throws IOException, InterruptedException
+    {
+        // 1. Aktuellen Zustand aller Gruppen-LEDs auslesen (ein einziger API-Call)
+        String[] colors = new String[GROUP_LED_IDS.length];
+        boolean[] states = new boolean[GROUP_LED_IDS.length];
+        JSONObject[] groupLeds = getGroupLeds();
+
+        for (int i = 0; i < GROUP_LED_IDS.length; i++) {
+            JSONObject led = findLed(groupLeds, GROUP_LED_IDS[i]);
+            colors[i] = led.getString("color");
+            states[i] = led.getBoolean("on");
+        }
+
+        // 2. Jede Sekunde alles um einen Platz im Uhrzeigersinn weiterdrehen
+        for (int step = 0; step < steps; step++) {
+            Thread.sleep(spinningDelayMs);
+            rotateClockwise(colors);
+            rotateClockwise(states);
+            for (int i = 0; i < GROUP_LED_IDS.length; i++) {
+                apiService.setLight(GROUP_LED_IDS[i], colors[i], states[i]);
+            }
+        }
+    }
+
+    /** Sucht die LED mit der gegebenen ID; wirft eine IOException, wenn sie fehlt. */
+    private JSONObject findLed(JSONObject[] leds, int id) throws IOException
+    {
+        for (JSONObject led : leds) {
+            if (led.getInt("id") == id) {
+                return led;
+            }
+        }
+        throw new IOException("LED " + id + " not found in group");
+    }
+
+    /** Dreht ein Array um einen Platz weiter: der letzte Wert kommt nach vorne. */
+    static void rotateClockwise(String[] values)
+    {
+        String last = values[values.length - 1];
+        System.arraycopy(values, 0, values, 1, values.length - 1);
+        values[0] = last;
+    }
+
+    static void rotateClockwise(boolean[] values)
+    {
+        boolean last = values[values.length - 1];
+        System.arraycopy(values, 0, values, 1, values.length - 1);
+        values[0] = last;
+    }
 }
