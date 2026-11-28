@@ -4,11 +4,15 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class handles the actual logic
  */
 public class LedControllerImpl implements LedController {
+    private static final String GROUP_NAME = "G";
+
     private final ApiService apiService;
 
     public LedControllerImpl(ApiService apiService)
@@ -28,5 +32,23 @@ public class LedControllerImpl implements LedController {
         // read int and string properties of the light
         System.out.println("First light id is: " + firstLight.getInt("id"));
         System.out.println("First light color is: " + firstLight.getString("color"));
+    }
+
+    @Override
+    public JSONObject[] getGroupLeds() throws IOException
+    {
+        JSONArray lights = apiService.getLights().getJSONArray("lights");
+        List<JSONObject> groupLeds = new ArrayList<>();
+
+        for (int i = 0; i < lights.length(); i++) {
+            JSONObject light = lights.getJSONObject(i);
+            // each light has the form { "id": 1, "color": "#fff", "on": false, "groupByGroup": { "name": "A" } }
+            String group = light.getJSONObject("groupByGroup").getString("name");
+            if (GROUP_NAME.equals(group)) {
+                groupLeds.add(light);
+            }
+        }
+
+        return groupLeds.toArray(new JSONObject[0]);
     }
 }
