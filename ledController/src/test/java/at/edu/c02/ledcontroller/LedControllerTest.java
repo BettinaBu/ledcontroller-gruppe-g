@@ -112,4 +112,14 @@ public class LedControllerTest {
 
         ledController.getLightStatus(999);
     }
+    @Test
+    public void testSetLedSetsColorAndTurnsLedOn() throws Exception {
+        ApiService apiService = mock(ApiService.class);
+        LedController ledController = new LedControllerImpl(apiService);
+
+        ledController.setLed(25, "#f00");
+
+        verify(apiService).setLight(25, "#f00", true);
+        verifyNoMoreInteractions(apiService);
+    }
 }
