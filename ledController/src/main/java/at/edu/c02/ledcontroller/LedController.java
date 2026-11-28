@@ -21,4 +21,13 @@ public interface LedController {
      * @throws IOException If a light could not be turned off
      */
     void turnOffAllLeds() throws IOException;
+
+    /**
+     * Returns the status of a single LED.
+     *
+     * @param id LED id
+     * @return The LED as JSON object (id, color, on, ...)
+     * @throws IOException If the LED could not be loaded or does not exist
+     */
+    JSONObject getLightStatus(int id) throws IOException;
 }
