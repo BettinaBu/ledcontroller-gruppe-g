@@ -30,4 +30,16 @@ public interface LedController {
      * @throws IOException If the LED could not be loaded or does not exist
      */
     JSONObject getLightStatus(int id) throws IOException;
+
+    /**
+     * Spinning LED effect: turns off all group LEDs, then lets one LED run around
+     * the group in the given color (1 second per LED). After the given number of
+     * turns, all group LEDs are turned off again.
+     *
+     * @param color Color of the running LED, e.g. "#f00"
+     * @param turns Number of complete turns
+     * @throws IOException If a light could not be set
+     * @throws InterruptedException If the waiting between two LEDs is interrupted
+     */
+    void spinningLed(String color, int turns) throws IOException, InterruptedException;
 }
