@@ -37,15 +37,15 @@ public class ApiServiceImpl implements ApiService {
 
     @Override //vervollständigt Base-URL mit "getLight" → eine LED
     public JSONObject getLight(int id) throws IOException {
-        return sendRequest("GET", "getLight?id=" + id, null);
+        return sendRequest("GET", "lights/" + id, null);
     }
 
     @Override //setzt Farbe und Zustand (an/aus) einer LED
     public JSONObject setLight(int id, String color, boolean state) throws IOException {
-        JSONObject body = new JSONObject()
-                .put("id", id)
-                .put("color", color)
-                .put("state", state);
+        JSONObject body = new JSONObject();
+        body.put("id", id);
+        body.put("color", color);
+        body.put("state", state);
         return sendRequest("PUT", "setLight", body);
     }
 
@@ -71,10 +71,23 @@ public class ApiServiceImpl implements ApiService {
         }
         // Read the response code
         int responseCode = connection.getResponseCode();
-        if (responseCode != HttpURLConnection.HTTP_OK) {
+        /*if (responseCode != HttpURLConnection.HTTP_OK) {
             // Something went wrong with the request
             throw new IOException("Error: " + endpoint + " request failed with response code " + responseCode);
+        }*/
+
+        if (responseCode != HttpURLConnection.HTTP_OK) {
+            String errorBody = "";
+            if (connection.getErrorStream() != null) {
+                try (BufferedReader er = new BufferedReader(
+                        new InputStreamReader(connection.getErrorStream(), StandardCharsets.UTF_8))) {
+                    errorBody = er.lines().collect(java.util.stream.Collectors.joining("\n"));
+                }
+            }
+            throw new IOException("Error: " + url + " failed with response code "
+                    + responseCode + " " + errorBody);
         }
+
         StringBuilder sb = new StringBuilder();
 
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
